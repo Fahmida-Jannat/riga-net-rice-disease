@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="RiGA-Net rice disease analysis" />
+    <title>RiGA-Net | Rice Leaf Analysis</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#top">RiGA<span>•</span>Net</a>
+      <nav aria-label="Page navigation"><a href="#about">Model</a><a href="#results">Results</a><a href="#demo">Live demo</a></nav>
+    </header>
+    <main id="top">
+      <section class="hero">
+        <p class="eyebrow">Research decision-support tool</p>
+        <h1>Upload a leaf.<br /><em>Inspect the evidence.</em></h1>
+        <p>RiGA-Net predicts one of five rice-leaf conditions and returns a Grad-CAM explanation of the image regions that contributed to its prediction.</p>
+        <p class="model-tag">Fine-tuned ResNet50 + two-layer graph convolutional network</p>
+      </section>
+      <section class="model-grid" id="about" aria-label="Model summary">
+        <article><p class="eyebrow">Backbone</p><strong>Fine-tuned ResNet50</strong><span>8 × 8 × 2048 spatial feature map</span></article>
+        <article><p class="eyebrow">Graph reasoning</p><strong>Two-layer fixed GCN</strong><span>5 × 5 spatial grid · 25 graph nodes</span></article>
+        <article><p class="eyebrow">Classes</p><strong>Five rice-leaf conditions</strong><span>Decision-support, not a diagnostic device</span></article>
+      </section>
+      <section class="workspace">
+        <article class="panel upload-panel">
+          <p class="eyebrow">01 / Input image</p>
+          <label id="drop-zone" class="drop-zone" for="image-input">
+            <input id="image-input" type="file" accept="image/jpeg,image/png,image/webp" />
+            <span class="upload-mark">↑</span>
+            <strong>Select rice leaf image</strong>
+            <small>JPG, PNG or WEBP · maximum 10 MB</small>
+          </label>
+          <div id="preview-wrap" hidden><img id="preview" alt="Selected rice leaf" /><button id="remove" type="button">Remove</button></div>
+          <p id="status" role="status">Choose an image to start.</p>
+          <button id="analyze" type="button" disabled>Analyze with RiGA-Net</button>
+        </article>
+        <article class="panel result-panel">
+          <p class="eyebrow">02 / Model result</p>
+          <div id="empty-result" class="empty-state">Your prediction and confidence will appear here.</div>
+          <div id="result" hidden>
+            <p class="label">Predicted condition</p>
+            <h2 id="prediction"></h2>
+            <p id="confidence" class="confidence"></p>
+            <p id="warning" class="warning" hidden>Low confidence: obtain a clearer image or seek expert confirmation.</p>
+            <div id="probabilities" class="probabilities"></div>
+          </div>
+        </article>
+      </section>
+      <section class="panel explanation" id="explanation" hidden>
+        <p class="eyebrow">03 / Grad-CAM explanation</p>
+        <h2>Model attention map</h2>
+        <p>The colored overlay indicates image regions that most influenced the predicted class. Red/yellow regions had stronger influence than blue regions.</p>
+        <img id="gradcam" alt="Grad-CAM explanation overlay" />
+      </section>
+      <section class="classes">
+        <p class="eyebrow">Supported classes</p>
+        <div><span>Blast</span><span>Brown spot</span><span>Healthy</span><span>Rice Tungro</span><span>Sheath blight</span></div>
+      </section>
+      <section class="metrics panel" id="results">
+        <p class="eyebrow">Held-out test performance</p>
+        <h2>Validation beyond the training set.</h2>
+        <div class="metric-list">
+          <div><b>93.02%</b><span>Accuracy</span></div>
+          <div><b>92.97%</b><span>Macro-F1</span></div>
+          <div><b>91.27%</b><span>MCC</span></div>
+          <div><b>97.43%</b><span>PR-AUC</span></div>
+        </div>
+        <p class="metrics-note">Held-out test set: 1,806 images. Model selection used validation Macro-F1; the held-out test set was not used for selection.</p>
+      </section>
+      <section class="local-demo" id="demo">
+        <p class="eyebrow">Run a live demo</p>
+        <h2>Use your own computer—no cloud billing.</h2>
+        <p>The public page is intentionally static. To classify an image, run the included backend and open the local demo URL described in the project instructions.</p>
+        <code>http://127.0.0.1:8080/?api=http://127.0.0.1:8000</code>
+      </section>
+    </main>
+    <footer>RiGA-Net research prototype · Not a substitute for agronomic diagnosis.</footer>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
